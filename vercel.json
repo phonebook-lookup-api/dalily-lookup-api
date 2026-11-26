@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","functions":{"wsgi.py":{"excludeFiles":"{__pycache__/**,**/*.pyc}","maxDuration":60}}}
