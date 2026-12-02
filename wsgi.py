@@ -44,8 +44,19 @@ def application(environ, start_response):
     def send(code, obj):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         start_response(code, [("Content-Type", "application/json"),
-                              ("Content-Length", str(len(body)))])
+                              ("Content-Length", str(len(body))),
+                              ("Access-Control-Allow-Origin", "*"),
+                              ("Access-Control-Allow-Methods", "GET, POST, OPTIONS"),
+                              ("Access-Control-Allow-Headers", "X-Api-Key, Content-Type")])
         return [body]
+
+    # CORS preflight: رد بدون مفتاح، حتى يقبل المتصفح الطلبات من أي موقع
+    if method == "OPTIONS":
+        start_response("204 No Content", [("Access-Control-Allow-Origin", "*"),
+                                          ("Access-Control-Allow-Methods", "GET, POST, OPTIONS"),
+                                          ("Access-Control-Allow-Headers", "X-Api-Key, Content-Type"),
+                                          ("Content-Length", "0")])
+        return [b""]
 
     if path == "/health":
         return send("200 OK", {
